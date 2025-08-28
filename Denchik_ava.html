@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Denchik Ava — Аватарки від 20 грн</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#0f0f12;
+  --bg2:#1b1b2e;
+  --card:#1a1a28;
+  --text:#e0e0ff;
+  --muted:#a6a6ad;
+  --brand:#7c5cff;
+  --highlight:#ff6ec7;
+}
+
+*{box-sizing:border-box;}
+html,body{height:100%; margin:0; font-family:'Montserrat', sans-serif; overflow:hidden; background:#0f0f12;}
+
+/* КОНТЕЙНЕР ПО ЦЕНТРУ */
+.container{
+  position:relative;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  perspective:1000px;
+}
+
+/* КОСМІЧНІ ГАЛАКТИКИ */
+.galaxy{
+  position:absolute;
+  width:1200px;
+  height:1200px;
+  background: radial-gradient(circle, rgba(124,94,255,0.25), transparent 70%);
+  border-radius:50%;
+  top:-200px;
+  left:-300px;
+  animation:rotateGalaxy 200s linear infinite;
+  filter:blur(50px);
+  z-index:0;
+}
+@keyframes rotateGalaxy{
+  0%{transform: rotate(0deg);}
+  100%{transform: rotate(360deg);}
+}
+
+/* КАРТКА */
+.card{
+  width:min(950px,95%);
+  background: rgba(26,26,40,0.75);
+  border-radius:30px;
+  padding:50px;
+  box-shadow:0 0 80px rgba(124,94,255,0.4),0 0 120px rgba(255,110,199,0.25);
+  overflow:hidden;
+  backdrop-filter: blur(15px);
+  animation:cardFade 1.2s ease forwards;
+  position:relative;
+  z-index:2;
+}
+
+@keyframes cardFade{
+  0%{opacity:0; transform:translateY(50px);}
+  100%{opacity:1; transform:translateY(0);}
+}
+
+/* ЗАГОЛОВОК */
+h1{
+  font-size:clamp(34px,6vw,56px);
+  margin:0 0 25px;
+  background:linear-gradient(90deg,var(--highlight),var(--brand));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  color: transparent;
+  font-weight:800;
+  text-shadow:0 0 20px rgba(255,110,199,0.7),0 0 30px rgba(124,94,255,0.5);
+  animation:textPulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes textPulse{
+  0%{text-shadow:0 0 15px rgba(255,110,199,0.6),0 0 25px rgba(124,94,255,0.4);}
+  100%{text-shadow:0 0 35px rgba(255,110,199,0.85),0 0 50px rgba(124,94,255,0.65);}
+}
+
+/* ТЕКСТ */
+p{
+  font-size:clamp(17px,1.5vw,22px);
+  margin:14px 0;
+  line-height:1.6;
+  color: var(--text);
+  opacity:0;
+  transform:translateX(-30px);
+  animation:slideIn 1s forwards;
+}
+p:nth-of-type(1){animation-delay:0.2s;}
+p:nth-of-type(2){animation-delay:0.4s;}
+p:nth-of-type(3){animation-delay:0.6s;}
+p:nth-of-type(4){animation-delay:0.8s;}
+
+@keyframes slideIn{
+  0%{opacity:0; transform:translateX(-30px);}
+  100%{opacity:1; transform:translateX(0);}
+}
+
+b, .highlight{color: var(--highlight);}
+
+/* СПИСОК */
+ul{
+  margin:18px 0 28px 28px;
+  color: var(--text);
+  list-style:disc;
+  opacity:0;
+  transform:translateX(30px);
+  animation:slideInRight 1s forwards;
+  animation-delay:1s;
+}
+@keyframes slideInRight{
+  0%{opacity:0; transform:translateX(30px);}
+  100%{opacity:1; transform:translateX(0);}
+}
+
+/* КНОПКИ */
+.cta{display:flex; gap:20px; flex-wrap:wrap; margin-top:30px; opacity:0; transform:translateY(20px); animation:fadeUp 1s forwards; animation-delay:1.2s;}
+@keyframes fadeUp{0%{opacity:0; transform:translateY(20px);}100%{opacity:1; transform:translateY(0);}}
+.btn{position:relative; padding:16px 30px; border-radius:18px; font-weight:700; text-decoration:none; color:#fff; background:linear-gradient(90deg,var(--brand),var(--highlight)); overflow:hidden; transition:transform 0.2s ease, filter 0.2s ease; box-shadow:0 8px 28px rgba(124,94,255,0.5);}
+.btn::before{content:''; position:absolute; top:0; left:-50%; width:200%; height:100%; background:linear-gradient(120deg,rgba(255,255,255,0.25),rgba(255,255,255,0)); transform:skewX(-25deg); transition:0.5s; z-index:1;}
+.btn:hover::before{left:100%;}
+.btn:hover{transform:translateY(-5px) scale(1.06); filter:brightness(1.15);}
+.btn.alt{background:transparent; border:2px solid var(--highlight); color:var(--highlight); box-shadow:none;}
+.btn.alt:hover{background:var(--highlight); color:#fff; box-shadow:0 12px 35px rgba(255,110,199,0.55);}
+.footer{margin-top:50px; text-align:center; font-size:15px; color:var(--muted);}
+
+/* ЗІРОЧКИ */
+.star{
+  position:absolute;
+  border-radius:50%;
+  background:white;
+  opacity:0.8;
+  animation:twinkle linear infinite;
+}
+@keyframes twinkle{0%,100%{opacity:0.3;}50%{opacity:1;}}
+
+/* ПАРТИКЛІ */
+.particle{
+  position:absolute;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background: linear-gradient(45deg,#7c5cff,#ff6ec7);
+  opacity:0.6;
+  animation:moveParticle linear infinite;
+}
+@keyframes moveParticle{
+  0%{transform: translateY(0) translateX(0);}
+  100%{transform: translateY(-1200px) translateX(500px);}
+}
+
+/* КОМЕТИ */
+.comet{
+  position:absolute;
+  width:2px;
+  height:80px;
+  background: linear-gradient(180deg, #fff, rgba(255,255,255,0));
+  opacity:0.7;
+  border-radius:50%;
+  transform:rotate(45deg);
+  animation:shoot linear infinite;
+}
+@keyframes shoot{
+  0%{transform: translate(-200px, 0) rotate(45deg); opacity:0;}
+  10%{opacity:1;}
+  100%{transform: translate(1500px, 1000px) rotate(45deg); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- КОСМІЧНІ ГАЛАКТИКИ -->
+<div class="galaxy"></div>
+
+<script>
+// ЗІРОЧКИ
+for(let i=0;i<150;i++){
+  const star = document.createElement('div');
+  star.className='star';
+  let size = Math.random()*2 + 1;
+  star.style.width = star.style.height = size+'px';
+  star.style.left = Math.random()*window.innerWidth+'px';
+  star.style.top = Math.random()*window.innerHeight+'px';
+  star.style.opacity = Math.random()*0.8+0.2;
+  star.style.animationDuration = 2+Math.random()*3+'s';
+  document.body.appendChild(star);
+}
+
+// ПАРТИКЛІ
+const particleCount = 50;
+for(let i=0;i<particleCount;i++){
+  const p = document.createElement('div');
+  p.classList.add('particle');
+  p.style.left = Math.random()*window.innerWidth+'px';
+  p.style.top = Math.random()*window.innerHeight+'px';
+  p.style.width = p.style.height = (2+Math.random()*3)+'px';
+  p.style.animationDuration = (15+Math.random()*20)+'s';
+  p.style.animationDelay = Math.random()*-20+'s';
+  document.body.appendChild(p);
+}
+
+// КОМЕТИ
+const cometCount = 5;
+for(let i=0;i<cometCount;i++){
+  const c = document.createElement('div');
+  c.classList.add('comet');
+  c.style.left = Math.random()*window.innerWidth+'px';
+  c.style.top = Math.random()*-200+'px';
+  c.style.animationDuration = (5+Math.random()*5)+'s';
+  c.style.animationDelay = Math.random()*-10+'s';
+  document.body.appendChild(c);
+}
+
+// ПАРАЛАКС ПРИ РУХУ МИШІ
+document.addEventListener('mousemove', e => {
+  document.querySelectorAll('.galaxy').forEach(g => {
+    g.style.transform = `translate(${e.clientX/200}px, ${e.clientY/200}px) rotate(360deg)`;
+  });
+});
+</script>
+
+<div class="card">
+  <h1>Denchik Ava — Аватарки від 20 грн</h1>
+
+  <p>🎨 Кожна робота робиться <b>під твій смак і стиль</b>: від мінімалістичних до яскравих, епічних і мемних.</p>
+  <p>💸 Вартість — всього <b>20 грн</b>, а твій профіль буде виглядати як у професіонала.</p>
+  <p>🚀 Виділяйся серед друзів і незнайомців: твоя аватарка стане першим враженням про тебе.</p>
+  <p>🔥 Унікальний арт, якого <span class="highlight">не буде більше ні в кого</span> — підкресли індивідуальність!</p>
+
+  <ul>
+    <li>TikTok, Telegram, Discord, Steam</li>
+    <li>Ігри: CS2, Valorant, Fortnite та інші</li>
+    <li>Різні стилі: мінімал, неон, аніме, ігровий, меми</li>
+  </ul>
+
+  <div class="cta">
+    <a class="btn" href="https://t.me/litvin_belich_energy" target="_blank">Замовити в Telegram</a>
+    <a class="btn alt" href="https://t.me/litvin_belich_energy" target="_blank">Дізнатись більше</a>
+  </div>
+
+  <div class="footer">
+    © 2025 Denchik Ava | Замовлення: <a href="https://t.me/litvin_belich_energy" target="_blank">@litvin_belich_energy</a>
+  </div>
+</div>
+</div>
+</body>
+</html>
